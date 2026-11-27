@@ -57,6 +57,14 @@ document.querySelectorAll(".main-nav a").forEach(link=>{
       collection=collectionLinks[target];
       filter="All";
       render();
+      document.querySelector("#shop").scrollIntoView({behavior:"smooth"});
+    }
+  });
+});
+    if(collectionLinks[target]){
+      collection=collectionLinks[target];
+      filter="All";
+      render();
 
       document.querySelector("#shop").scrollIntoView({
         behavior:"smooth"
