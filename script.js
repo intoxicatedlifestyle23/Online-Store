@@ -42,13 +42,26 @@ function render(){
 
 $("#filters").addEventListener("click",e=>{
 
-document.querySelectorAll('.main-nav a[href="#men"], .main-nav a[href="#women"], .main-nav a[href="#accessories"]').forEach(link=>{
-  link.addEventListener("click",()=>{
-    collection=link.getAttribute("href")==="#men"?"Men":
-      link.getAttribute("href")==="#women"?"Women":"Accessories";
 
-    filter="All";
-    render();
+document.querySelectorAll(".main-nav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    const target=link.getAttribute("href");
+
+    const collectionLinks={
+      "#men":"Men",
+      "#women":"Women",
+      "#accessories":"Accessories"
+    };
+
+    if(collectionLinks[target]){
+      collection=collectionLinks[target];
+      filter="All";
+      render();
+
+      document.querySelector("#shop").scrollIntoView({
+        behavior:"smooth"
+      });
+    }
   });
 });
 
