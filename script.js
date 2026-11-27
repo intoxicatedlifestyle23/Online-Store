@@ -43,15 +43,22 @@ function render(){
 $("#filters").addEventListener("click",e=>{
 
 
+
 document.querySelectorAll(".main-nav a").forEach(link=>{
   link.addEventListener("click",()=>{
     const target=link.getAttribute("href");
 
-    const collectionLinks={
-      "#men":"Men",
-      "#women":"Women",
-      "#accessories":"Accessories"
-    };
+    if(target==="#men" || target==="#women" || target==="#accessories"){
+      collection=target==="#men"?"Men":
+        target==="#women"?"Women":"Accessories";
+
+      filter="All";
+      render();
+
+      $("#shop").scrollIntoView({behavior:"smooth"});
+    }
+  });
+});
 
     if(collectionLinks[target]){
       collection=collectionLinks[target];
