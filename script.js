@@ -42,6 +42,16 @@ function render(){
 
 $("#filters").addEventListener("click",e=>{
 
+document.querySelectorAll('.main-nav a[href="#men"], .main-nav a[href="#women"], .main-nav a[href="#accessories"]').forEach(link=>{
+  link.addEventListener("click",()=>{
+    collection=link.getAttribute("href")==="#men"?"Men":
+      link.getAttribute("href")==="#women"?"Women":"Accessories";
+
+    filter="All";
+    render();
+  });
+});
+
  if(e.target.dataset.collection){
    collection=e.target.dataset.collection;
    filter="All";
