@@ -1,27 +1,83 @@
 const WA="27677898051";
+
 const products=[
 
-{id:"south-side-tee",name:"South Side Tee",cat:"Tee Collection",price:299.99,status:"In stock",limited:"Drop 002 · Exclusive",file:"south-side-tee.jpg",desc:"Drop 002 Heritage Tee Collection. South Side graphic tee. Limited edition."},
-{id:"finaj-tee",name:"F.I.N.A.J Tee",cat:"Tee Collection",price:249.99,status:"In stock",limited:"Drop 002 · Exclusive",file:"finaj-tee.jpg",desc:"Drop 002 Heritage Tee Collection. F.I.N.A.J graphic tee. Limited edition."},
-{id:"cityscape-tee",name:"Cityscape Tee",cat:"Tee Collection",price:279.99,status:"In stock",limited:"Drop 002 · Exclusive",file:"cityscape-tee.jpg",desc:"Drop 002 Heritage Tee Collection. Cityscape graphic tee. Limited edition."},
-{id:"ekasi-tee",name:"eKasi Tee",cat:"Tee Collection",price:299.99,status:"In stock",limited:"Drop 002 · Exclusive",file:"ekasi-tee.jpg",desc:"Drop 002 Heritage Tee Collection. eKasi graphic tee. Limited edition."},
-{id:"polo",name:"Polo T-shirts",cat:"Tops",price:179.99,status:"In stock",file:"polo-tshirts.jpg",desc:"Intoxicated Lifestyle polo shirts. A clean everyday staple."},
-{id:"tank",name:"Tank Tops",cat:"Tops",price:99.95,status:"In stock",file:"tank-tops.jpg",desc:"The IL tank top. Minimal streetwear for everyday rotation."},
-{id:"jeans",name:"Double-waist Jeans",cat:"Bottoms",price:299.95,status:"Sold out",file:"double-waist-jeans.jpg",desc:"Double-waist denim from the Intoxicated Lifestyle collection."},
-{id:"joggers",name:"Joggers",cat:"Bottoms",price:249.99,status:"In stock",file:"joggers.jpg",desc:"Comfort-led streetwear joggers from the IL collection."},
-{id:"hoodie",name:"Hoodie",cat:"Layers",price:399.99,status:"In stock",limited:"Limited edition",file:"hoodie.jpg",desc:"A limited-edition Intoxicated Lifestyle hoodie."},
-{id:"caps5",name:"5 Panel Caps",cat:"Headwear",price:149.99,status:"In stock",file:"5-panel-caps.jpg",desc:"The IL 5 panel cap. Finish your uniform with the details."},
-{id:"trucker",name:"Trucker Caps",cat:"Headwear",price:179.99,status:"In stock",file:"trucker-caps.jpg",desc:"Intoxicated Lifestyle trucker caps."}
+{id:"south-side-tee",name:"South Side Tee",cat:"Tee Collection",collections:["Men"],price:299.99,status:"In stock",limited:"Drop 002 · Exclusive",file:"south-side-tee.jpg",desc:"Drop 002 Heritage Tee Collection. South Side graphic tee. Limited edition."},
+
+{id:"finaj-tee",name:"F.I.N.A.J Tee",cat:"Tee Collection",collections:["Men"],price:299.99,status:"In stock",limited:"Drop 002 · Exclusive",file:"finaj-tee.jpg",desc:"Drop 002 Heritage Tee Collection. F.I.N.A.J graphic tee. Limited edition."},
+
+{id:"cityscape-tee",name:"Cityscape Tee",cat:"Tee Collection",collections:["Men"],price:279.99,status:"In stock",limited:"Drop 002 · Exclusive",file:"cityscape-tee.jpg",desc:"Drop 002 Heritage Tee Collection. Cityscape graphic tee. Limited edition."},
+
+{id:"ekasi-tee",name:"eKasi Tee",cat:"Tee Collection",collections:["Men"],price:299.99,status:"In stock",limited:"Drop 002 · Exclusive",file:"ekasi-tee.jpg",desc:"Drop 002 Heritage Tee Collection. eKasi graphic tee. Limited edition."},
+
+{id:"polo",name:"Polo T-shirts",cat:"Tops",collections:["Men"],price:179.99,status:"In stock",file:"polo-tshirts.jpg",desc:"Intoxicated Lifestyle polo shirts. A clean everyday staple."},
+
+{id:"tank",name:"Tank Tops",cat:"Tops",collections:["Men"],price:99.95,status:"In stock",file:"tank-tops.jpg",desc:"The IL tank top. Minimal streetwear for everyday rotation."},
+
+{id:"jeans",name:"Double-waist Jeans",cat:"Bottoms",collections:["Men"],price:299.95,status:"Sold out",file:"double-waist-jeans.jpg",desc:"Double-waist denim from the Intoxicated Lifestyle collection."},
+
+{id:"joggers",name:"Joggers",cat:"Bottoms",collections:["Men"],price:249.99,status:"In stock",file:"joggers.jpg",desc:"Comfort-led streetwear joggers from the IL collection."},
+
+{id:"hoodie",name:"Intoxicated Hoodie",cat:"Hoodies",collections:["Men"],price:399.99,status:"In stock",limited:"Limited edition",file:"hoodie.jpg",desc:"A limited-edition Intoxicated Lifestyle hoodie."},
+
+{id:"caps5",name:"5 Panel Caps",cat:"Headwear",collections:["Men","Accessories"],price:149.99,status:"In stock",file:"5-panel-caps.jpg",desc:"The IL 5 panel cap. Finish your uniform with the details."},
+
+{id:"trucker",name:"Trucker Caps",cat:"Headwear",collections:["Men","Accessories"],price:179.99,status:"In stock",file:"trucker-caps.jpg",desc:"Intoxicated Lifestyle trucker caps."}
+
 ];
+
 const cash=n=>"R"+n.toFixed(2),$=s=>document.querySelector(s);
 let cart=[];try{cart=JSON.parse(localStorage.getItem("il-bag")||"[]")}catch{}
-let current=null,filter="All";
+let current=null,filter="All",collection="All";
+
 function render(){
- const cats=["All","Tee Collection","Tops","Bottoms","Layers","Headwear"];
- $("#filters").innerHTML=cats.map(c=>`<button class="${filter===c?"active":""}" data-filter="${c}">${c.toUpperCase()}</button>`).join("");
- $("#products").innerHTML=products.filter(p=>filter==="All"||p.cat===filter).map(p=>`<article class="product-card" data-id="${p.id}" tabindex="0"><div class="product-image"><img src="images/products/${p.file}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=placeholder>ADD PRODUCT PHOTO<br>${p.name.toUpperCase()}</div>'"><span class="tag ${p.status==="Sold out"?"sold":""}">${p.status.toUpperCase()}</span></div><div class="product-meta"><span class="product-name">${p.name}</span><span class="price">${cash(p.price)}</span></div><div class="product-sub">${p.limited?p.limited.toUpperCase()+" · ":""}LIMITED QUANTITY / 20 PIECES</div></article>`).join("");
- document.querySelectorAll(".count").forEach(x=>x.textContent=cart.reduce((n,i)=>n+i.qty,0));
+
+ const collectionProducts=products.filter(p=>
+   collection==="All" || p.collections.includes(collection)
+ );
+
+ const cats=["All",...new Set(collectionProducts.map(p=>p.cat))];
+
+ if(!cats.includes(filter)) filter="All";
+
+$("#filters").addEventListener("click",e=>{
+
+ if(e.target.dataset.collection){
+   collection=e.target.dataset.collection;
+   filter="All";
+   render();
+ }
+
+ if(e.target.dataset.filter){
+   filter=e.target.dataset.filter;
+   render();
+ }
+
+});
+
+ $("#products").innerHTML=visibleProducts.length
+ ? visibleProducts.map(p=>`
+ <article class="product-card" data-id="${p.id}" tabindex="0">
+ <div class="product-image">
+ <img src="images/products/${p.file}" alt="${p.name}" loading="lazy"
+ onerror="this.outerHTML='<div class=placeholder>ADD PRODUCT PHOTO<br>${p.name.toUpperCase()}</div>'">
+ <span class="tag ${p.status==="Sold out"?"sold":""}">${p.status.toUpperCase()}</span>
+ </div>
+ <div class="product-meta">
+ <span class="product-name">${p.name}</span>
+ <span class="price">${cash(p.price)}</span>
+ </div>
+ <div class="product-sub">${p.limited?p.limited.toUpperCase()+" · ":""}LIMITED QUANTITY / 20 PIECES</div>
+ </article>
+ `).join("")
+ : `<p class="empty-collection">NEW ${collection.toUpperCase()} COLLECTION COMING SOON.</p>`;
+
+ document.querySelectorAll(".count").forEach(x=>
+ x.textContent=cart.reduce((n,i)=>n+i.qty,0)
+ );
+
 }
+
 $("#filters").addEventListener("click",e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;render()}});
 $("#products").addEventListener("click",e=>{let c=e.target.closest("[data-id]");if(c)openProduct(c.dataset.id)});
 $("#products").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.id)openProduct(e.target.dataset.id)});
