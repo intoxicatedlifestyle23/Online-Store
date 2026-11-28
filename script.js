@@ -30,68 +30,33 @@ const cash=n=>"R"+n.toFixed(2),$=s=>document.querySelector(s);
 let cart=[];try{cart=JSON.parse(localStorage.getItem("il-bag")||"[]")}catch{}
 let current=null,filter="All",collection="All";
 
+
 function render(){
 
  const collectionProducts=products.filter(p=>
-   collection==="All" || p.collections.includes(collection)
+   collection==="All" || (p.collections||[]).includes(collection)
  );
 
  const cats=["All",...new Set(collectionProducts.map(p=>p.cat))];
 
  if(!cats.includes(filter)) filter="All";
 
-$("#filters").addEventListener("click",e=>{
+ $("#filters").innerHTML=`
+ <div class="collection-filters">
+ ${["All","Men","Women","Accessories"].map(c=>
+ `<button class="${collection===c?"active":""}" data-collection="${c}">${c.toUpperCase()}</button>`
+ ).join("")}
+ </div>
+ <div class="category-filters">
+ ${cats.map(c=>
+ `<button class="${filter===c?"active":""}" data-filter="${c}">${c.toUpperCase()}</button>`
+ ).join("")}
+ </div>
+ `;
 
-
-
-document.querySelectorAll(".main-nav a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    const target=link.getAttribute("href");
-
-    if(target==="#men" || target==="#women" || target==="#accessories"){
-      collection=target==="#men"?"Men":
-        target==="#women"?"Women":"Accessories";
-
-      filter="All";
-      render();
-
-      $("#shop").scrollIntoView({behavior:"smooth"});
-    }
-  });
-});
-
-    if(collectionLinks[target]){
-      collection=collectionLinks[target];
-      filter="All";
-      render();
-      document.querySelector("#shop").scrollIntoView({behavior:"smooth"});
-    }
-  });
-});
-    if(collectionLinks[target]){
-      collection=collectionLinks[target];
-      filter="All";
-      render();
-
-      document.querySelector("#shop").scrollIntoView({
-        behavior:"smooth"
-      });
-    }
-  });
-});
-
- if(e.target.dataset.collection){
-   collection=e.target.dataset.collection;
-   filter="All";
-   render();
- }
-
- if(e.target.dataset.filter){
-   filter=e.target.dataset.filter;
-   render();
- }
-
-});
+ const visibleProducts=collectionProducts.filter(p=>
+   filter==="All" || p.cat===filter
+ );
 
  $("#products").innerHTML=visibleProducts.length
  ? visibleProducts.map(p=>`
@@ -116,10 +81,40 @@ document.querySelectorAll(".main-nav a").forEach(link=>{
 
 }
 
-$("#filters").addEventListener("click",e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;render()}});
+$("#filters").addEventListener("click",e=>{
+ const collectionButton=e.target.closest("[data-collection]");
+ const categoryButton=e.target.closest("[data-filter]");
+
+ if(collectionButton){
+   collection=collectionButton.dataset.collection;
+   filter="All";
+   render();
+   return;
+ }
+
+ if(categoryButton){
+   filter=categoryButton.dataset.filter;
+   render();
+ }
+});
+
+document.querySelectorAll(".main-nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+   const target=link.getAttribute("href");
+
+   if(target==="#men" || target==="#women" || target==="#accessories"){
+     collection=target==="#men"?"Men":
+       target==="#women"?"Women":"Accessories";
+     filter="All";
+     render();
+     $("#shop").scrollIntoView({behavior:"smooth"});
+   }
+ });
+});
+
 $("#products").addEventListener("click",e=>{let c=e.target.closest("[data-id]");if(c)openProduct(c.dataset.id)});
 $("#products").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.id)openProduct(e.target.dataset.id)});
-function openProduct(id){current=products.find(p=>p.id===id);$("#modal-name").textContent=current.name;$("#modal-cat").textContent=current.cat.toUpperCase()+" / INTOXICATED LIFESTYLE";$("#modal-price").textContent=cash(current.price);$("#modal-desc").textContent=current.desc;$("#modal-status").textContent=current.status==="Sold out"?"CURRENTLY SOLD OUT":"LIMITED QUANTITY — MAXIMUM 20 PIECES";$("#modal-img").src="images/products/"+current.file;$("#modal-img").alt=current.name;$("#modal-size").value="";$("#modal-qty").value=1;$("#add").disabled=current.status==="Sold out";$("#add").textContent=current.status==="Sold out"?"CURRENTLY SOLD OUT":"ADD TO ENQUIRY BAG ↗";$("#modal").classList.add("open");document.body.classList.add("lock")}
+function openProduct(id){current=products.find(p=>p.id===id);$("#modal-name").textContent=current.name;$("#modal-cat").textContent=current.cat.toUpperCase()+" / INTOXICATED LIFESTYLE";$("#modal-price").textContent=cash(current.price);$("#modal-desc").textContent=current.desc;$("#modal-status").textContent=current.status==="Sold out"?"CURRENTLY SOLD OUT":"LIMITED QUANTITY — MAXIMUM 20 PIECES";$("#modal-img").src="/Online-Store/images/products/"+current.file;$("#modal-img").alt=current.name;$("#modal-size").value="";$("#modal-qty").value=1;$("#add").disabled=current.status==="Sold out";$("#add").textContent=current.status==="Sold out"?"CURRENTLY SOLD OUT":"ADD TO ENQUIRY BAG ↗";$("#modal").classList.add("open");document.body.classList.add("lock")}
 function closeModal(){$("#modal").classList.remove("open");document.body.classList.remove("lock")}
 $("#modal-close").onclick=closeModal;$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 $("#add").onclick=()=>{if(!current||current.status==="Sold out")return;let size=$("#modal-size").value.trim(),qty=Math.max(1,Math.min(20,parseInt($("#modal-qty").value)||1));let item=cart.find(i=>i.id===current.id&&i.size===size);if(item)item.qty=Math.min(20,item.qty+qty);else cart.push({id:current.id,name:current.name,price:current.price,qty,size});save();closeModal();$("#toast").textContent="ADDED TO YOUR ENQUIRY BAG";$("#toast").classList.add("show");setTimeout(()=>$("#toast").classList.remove("show"),2000)};
