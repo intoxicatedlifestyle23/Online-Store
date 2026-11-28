@@ -22,8 +22,17 @@ const products=[
 
 {id:"caps5",name:"5 Panel Caps",cat:"Headwear",collections:["Men","Accessories"],price:149.99,status:"In stock",file:"5-panel-caps.jpg",desc:"The IL 5 panel cap. Finish your uniform with the details."},
 
-{id:"trucker",name:"Trucker Caps",cat:"Headwear",collections:["Men","Accessories"],price:179.99,status:"In stock",file:"trucker-caps.jpg",desc:"Intoxicated Lifestyle trucker caps."}
+{id:"trucker",name:"Trucker Caps",cat:"Headwear",collections:["Men","Accessories"],price:179.99,status:"In stock",file:"trucker-caps.jpg",desc:"Intoxicated Lifestyle trucker caps."},
 
+{id:"women-low-rise-jeans",name:"Women's Low-rise Jeans",cat:"Women's Denim",collections:["Women"],price:299.99,status:"Enquire",file:"women-low-rise-jeans.jpg",desc:"Intoxicated Lifestyle women's low-rise denim. Sizes XS, S, M, L and XL."},
+
+{id:"women-baby-tee",name:"Women's Cropped Baby Tee",cat:"Women's Tops",collections:["Women"],price:199.99,status:"Enquire",file:"women-baby-tee.jpg",desc:"Intoxicated Lifestyle cropped baby tee. Sizes XS, S, M, L and XL."},
+
+{id:"women-leggings",name:"Women's Leggings",cat:"Women's Bottoms",collections:["Women"],price:149.99,status:"Enquire",file:"women-leggings.jpg",desc:"Intoxicated Lifestyle women's leggings. Sizes XS, S, M, L and XL."},
+
+{id:"women-trucker-cap",name:"Women's Trucker Cap",cat:"Women's Accessories",collections:["Women","Accessories"],price:179.99,status:"Enquire",file:"women-trucker-caps.jpg",desc:"Intoxicated Lifestyle women's trucker cap."},
+
+{id:"women-headband",name:"Women's Headband",cat:"Women's Accessories",collections:["Women","Accessories"],price:29.99,status:"Enquire",file:"women-headband.jpg",desc:"Intoxicated Lifestyle women's headband."}
 ];
 
 const cash=n=>"R"+n.toFixed(2),$=s=>document.querySelector(s);
