@@ -97,7 +97,7 @@ document.querySelectorAll(".main-nav a").forEach(link=>{
  ? visibleProducts.map(p=>`
  <article class="product-card" data-id="${p.id}" tabindex="0">
  <div class="product-image">
- <img src="images/products/${p.file}" alt="${p.name}" loading="lazy"
+ <img src="/Online-Store/images/products/${p.file}" alt="${p.name}" loading="lazy"
  onerror="this.outerHTML='<div class=placeholder>ADD PRODUCT PHOTO<br>${p.name.toUpperCase()}</div>'">
  <span class="tag ${p.status==="Sold out"?"sold":""}">${p.status.toUpperCase()}</span>
  </div>
