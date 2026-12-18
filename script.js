@@ -81,7 +81,7 @@ function render(){
  <span class="product-name">${p.name}</span>
  <span class="price">${cash(p.price)}</span>
  </div>
- <div class="product-sub">${p.limited?p.limited.toUpperCase()+" · ":""}LIMITED QUANTITY / 20 PIECES</div>
+ <div class="product-sub">${p.limited?p.limited.toUpperCase()+" · ":""}LIMITED QUANTITY / 50 PIECES</div>
  </article>
  `).join("")
  : `<p class="empty-collection">NEW ${collection.toUpperCase()} COLLECTION COMING SOON.</p>`;
