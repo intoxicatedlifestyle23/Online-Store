@@ -3,7 +3,18 @@ const MAX_STOCK_PER_DESIGN = 50;
 
 // Add confirmed 2027 products here.
 // Products remain unpublished until their details are confirmed.
-const products = [];
+const products = [
+  {
+    id: "oversized-graphic-tee-001",
+    name: "Oversized Graphic T-shirt",
+    department: "Men",
+    price: 299.99,
+    stock: 50,
+    image: "images/products/oversized-graphic-tee.jpg",
+    description: "2027 Intoxicated Lifestyle oversized graphic T-shirt.",
+    published: false
+  }
+];
 
 let bag = [];
 let activeDepartment = "All";
