@@ -92,7 +92,18 @@ function renderBag() {
 }
 
 function addToBag(id) {
-  const product = products.find((item) => item.id === id);
+  const products = [
+  {
+    id: "oversized-graphic-tee-001",
+    name: "Oversized Graphic T-shirt",
+    department: "Men",
+    price: 299.99,
+    stock: 50,
+    image: "images/products/oversized-graphic-tee.jpg",
+    description: "2027 Intoxicated Lifestyle oversized graphic T-shirt.",
+    published: false
+  }
+];
   if (!product || product.stock <= 0) return;
 
   const existing = bag.find((item) => item.id === id);
