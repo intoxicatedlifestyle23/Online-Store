@@ -43,7 +43,9 @@ let current=null,filter="All",collection="All";
 function render(){
 
  const collectionProducts=products.filter(p=>
-   collection==="All" || (p.collections||[]).includes(collection)
+   p.era==="2027" && (
+  collection==="All" || (p.collections||[]).includes(collection)
+)
  );
 
  const cats=["All",...new Set(collectionProducts.map(p=>p.cat))];
