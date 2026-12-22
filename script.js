@@ -105,56 +105,7 @@ function renderBag() {
 function addToBag(id) {
   const product = products.find((item) => item.id === id);
 
-  if (!product || product.published !== true || product.stock <= 0) return;
-
-  const existing = bag.find((item) => item.id === id);
-
-  if (existing) {
-    if (
-      existing.quantity >= product.stock ||
-      existing.quantity >= MAX_STOCK_PER_DESIGN
-    ) {
-      showNotice("MAXIMUM AVAILABLE QUANTITY REACHED.");
-      return;
-    }
-
-    existing.quantity++;
-  } else {
-    bag.push({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      quantity: 1
-    });
-  }
-
-  saveBag();
-  showNotice("ADDED TO YOUR BAG.");
-}
-];
-  if (!product || product.stock <= 0) return;
-
-  const existing = bag.find((item) => item.id === id);
-
-  if (existing) {
-    if (existing.quantity >= product.stock ||
-        existing.quantity >= MAX_STOCK_PER_DESIGN) {
-      showNotice("MAXIMUM AVAILABLE QUANTITY REACHED.");
-      return;
-    }
-    existing.quantity++;
-  } else {
-    bag.push({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      quantity: 1
-    });
-  }
-
-  saveBag();
-  showNotice("ADDED TO YOUR BAG.");
-}
+  
 
 function showNotice(message) {
   const notice = $("#site-notice");
