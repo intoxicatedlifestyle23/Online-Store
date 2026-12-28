@@ -40,6 +40,22 @@ const products = [
     description: "The Youth Will Always Win football jersey.",
     published: false
   }
+    },
+  {
+    id: "tywaw-cropped-football-jersey-001",
+    name: "T.Y.W.A.W Cropped Football Jersey",
+    department: "Both",
+    price: 399.99,
+    stock: 50,
+    colorways: [
+      "Green and Gold (Home)",
+      "Black (Away)",
+      "White (Alternative)"
+    ],
+    image: "images/products/tywaw-cropped-football-jersey.jpg",
+    description: "The Youth Will Always Win cropped football jersey.",
+    published: false
+  }
 ];
 
 let bag = [];
