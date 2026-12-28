@@ -56,6 +56,25 @@ const products = [
     description: "The Youth Will Always Win cropped football jersey.",
     published: false
   }
+    },
+  {
+    id: "womens-il-low-rise-jeans-001",
+    name: "Women's IL Low-Rise Jeans",
+    department: "Women",
+    price: 249.99,
+    stock: 50,
+    colorways: [
+      "Blue Wash",
+      "Black Wash",
+      "White"
+    ],
+    sizes: [
+      "26", "28", "30", "32", "34", "36", "38"
+    ],
+    image: "images/products/womens-il-low-rise-jeans.jpg",
+    description: "Intoxicated Lifestyle women's low-rise jeans.",
+    published: false
+  }
 ];
 
 let bag = [];
