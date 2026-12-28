@@ -180,6 +180,24 @@ const products = [
     description: "Generation 23 unisex oversized hoodie.",
     published: false
   }
+    },
+  {
+    id: "il-oversized-hoodie-001",
+    name: "\"IL\" Oversized Hoodie",
+    department: "Both",
+    price: 399.99,
+    stock: 50,
+    colorways: [
+      "White",
+      "Black"
+    ],
+    sizes: [
+      "S", "M", "L", "XL", "2XL", "3XL"
+    ],
+    image: "images/products/il-oversized-hoodie.jpg",
+    description: "Intoxicated Lifestyle unisex oversized hoodie.",
+    published: false
+  }
 ];
 
 let bag = [];
