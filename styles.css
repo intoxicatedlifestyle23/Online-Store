@@ -643,3 +643,43 @@ button {
     font-size: 56px;
   }
 }
+/* PRODUCT SWIPE GALLERY */
+.product-image {
+  position: relative;
+  overflow: hidden;
+  background: #181818;
+  border: 1px solid var(--line);
+}
+
+.product-gallery {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.product-gallery img {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  scroll-snap-align: start;
+  display: block;
+}
+
+.product-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 10px;
+  background: var(--black);
+  color: var(--bone);
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+}
