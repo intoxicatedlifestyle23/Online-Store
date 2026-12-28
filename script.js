@@ -221,6 +221,29 @@ const products = [
   description: "The Youth Will Always Win unisex oversized hoodie.",
   published: false
 }
+{
+  id: "tywaw-keyboard-typography-hoodie-001",
+  name: "T.Y.W.A.W (Keyboard Typography) Oversized Hoodie",
+  department: "Both",
+  price: 499.99,
+  stock: 50,
+  colorways: [
+    "White",
+    "Blood Red",
+    "Black"
+  ],
+  sizes: [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  image: "images/products/tywaw-keyboard-typography-hoodie.jpg",
+  description: "The Youth Will Always Win keyboard typography unisex oversized hoodie.",
+  published: false
+}
 ];
 
 let bag = [];
