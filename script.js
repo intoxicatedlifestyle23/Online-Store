@@ -12,6 +12,16 @@ const products = [
     stock: 50,
     image: "images/products/oversized-graphic-tee.jpg",
     description: "2027 Intoxicated Lifestyle oversized graphic T-shirt.",
+        published: false
+  },
+  {
+    id: "knit-cardigan-001",
+    name: "Knit Cardigan",
+    department: "Both",
+    price: 499.99,
+    stock: 50,
+    image: "images/products/knit-cardigan.jpg",
+    description: "2027 Intoxicated Lifestyle knit cardigan.",
     published: false
   }
 ];
@@ -38,7 +48,8 @@ function renderProducts() {
   const visible = products.filter((product) =>
     product.published === true &&
     (activeDepartment === "All" ||
-      product.department === activeDepartment)
+      (product.department === activeDepartment ||
+  product.department === "Both")
   );
 
   if (visible.length === 0) {
