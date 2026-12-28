@@ -75,6 +75,24 @@ const products = [
     description: "Intoxicated Lifestyle women's low-rise jeans.",
     published: false
   }
+    },
+  {
+    id: "tywaw-baggy-jeans-001",
+    name: "T.Y.W.A.W Baggy Jeans",
+    department: "Men",
+    price: 299.95,
+    stock: 50,
+    colorways: [
+      "Blue Wash",
+      "Black Wash"
+    ],
+    sizes: [
+      "26", "28", "30", "32", "34", "36", "38"
+    ],
+    image: "images/products/tywaw-baggy-jeans.jpg",
+    description: "The Youth Will Always Win men's baggy jeans.",
+    published: false
+  }
 ];
 
 let bag = [];
