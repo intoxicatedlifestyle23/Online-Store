@@ -125,6 +125,43 @@ const products = [
     description: "Generation 23 women's cropped football jersey.",
     published: false
   }
+    },
+  {
+    id: "il-varsity-jacket-sa-edition-001",
+    name: "IL Varsity Jacket (South African Edition)",
+    department: "Both",
+    price: 899.99,
+    stock: 200,
+    cityEditions: [
+      {
+        city: "Johannesburg",
+        stock: 50,
+        colorways: ["University Red", "Off-White"],
+        embroidery: "JOHANNESBURG"
+      },
+      {
+        city: "Pretoria",
+        stock: 50,
+        colorways: ["Yellow", "Off-White"],
+        embroidery: "PRETORIA"
+      },
+      {
+        city: "Durban",
+        stock: 50,
+        colorways: ["Forest Green", "Off-White"],
+        embroidery: "DURBAN"
+      },
+      {
+        city: "Cape Town",
+        stock: 50,
+        colorways: ["Ocean Blue", "Off-White"],
+        embroidery: "CAPE TOWN"
+      }
+    ],
+    image: "images/products/il-varsity-jacket-sa-edition.jpg",
+    description: "Limited unisex varsity jacket celebrating four South African cities.",
+    published: false
+  }
 ];
 
 let bag = [];
