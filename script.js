@@ -93,6 +93,22 @@ const products = [
     description: "The Youth Will Always Win men's baggy jeans.",
     published: false
   }
+    },
+  {
+    id: "generation-23-football-jersey-001",
+    name: "Generation 23 Football Jersey",
+    department: "Men",
+    price: 499.99,
+    stock: 50,
+    colorways: [
+      "Black (Home)",
+      "White (Away)",
+      "Blood Red (Alternative)"
+    ],
+    image: "images/products/generation-23-football-jersey.jpg",
+    description: "Generation 23 men's football jersey.",
+    published: false
+  }
 ];
 
 let bag = [];
