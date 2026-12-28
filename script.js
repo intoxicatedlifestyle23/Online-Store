@@ -198,6 +198,29 @@ const products = [
     description: "Intoxicated Lifestyle unisex oversized hoodie.",
     published: false
   }
+  {
+  id: "tywaw-oversized-hoodie-001",
+  name: "T.Y.W.A.W Oversized Hoodie",
+  department: "Both",
+  price: 499.99,
+  stock: 50,
+  colorways: [
+    "White",
+    "Blood Red",
+    "Black"
+  ],
+  sizes: [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+  ],
+  image: "images/products/tywaw-oversized-hoodie.jpg",
+  description: "The Youth Will Always Win unisex oversized hoodie.",
+  published: false
+}
 ];
 
 let bag = [];
