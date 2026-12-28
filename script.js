@@ -83,9 +83,14 @@ const products = [
     stock: 50,
     colorways: ["Blue Wash", "Black Wash"],
     sizes: ["26", "28", "30", "32", "34", "36", "38"],
-    image: "images/products/tywaw-baggy-jeans.jpg",
+    images: [
+  "images/products/tywaw-baggy-jeans-black-wash-1.jpg",
+  "images/products/tywaw-baggy-jeans-black-wash-2.jpg",
+  "images/products/tywaw-baggy-jeans-blue-wash-1.jpg",
+  "images/products/tywaw-baggy-jeans-blue-wash-2.jpg"
+],
     description: "The Youth Will Always Win men's baggy jeans.",
-    published: false
+    published: true
   },
   {
     id: "generation-23-football-jersey-001",
