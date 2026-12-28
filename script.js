@@ -46,11 +46,11 @@ function renderProducts() {
   if (!grid) return;
 
   const visible = products.filter((product) =>
-    product.published === true &&
-    (activeDepartment === "All" ||
-      (product.department === activeDepartment ||
-  product.department === "Both")
-  );
+  product.published === true &&
+  (activeDepartment === "All" ||
+    product.department === activeDepartment ||
+    product.department === "Both")
+);
 
   if (visible.length === 0) {
     grid.innerHTML = `
