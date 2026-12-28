@@ -12,7 +12,7 @@ const products = [
     stock: 50,
     image: "images/products/oversized-graphic-tee.jpg",
     description: "2027 Intoxicated Lifestyle oversized graphic T-shirt.",
-        published: false
+    published: false
   },
   {
     id: "knit-cardigan-001",
@@ -20,112 +20,82 @@ const products = [
     department: "Both",
     price: 499.99,
     stock: 50,
-    image: "images/products/knit-cardigan.jpg",
+    images: [
+      "images/products/knit-cardigan-black.jpg",
+      "images/products/knit-cardigan-white.jpg",
+      "images/products/knit-cardigan-blood-red.jpg"
+    ],
     description: "2027 Intoxicated Lifestyle knit cardigan.",
     published: false
-  }
-    },
+  },
   {
     id: "tywaw-football-jersey-001",
     name: "T.Y.W.A.W Football Jersey",
     department: "Both",
     price: 599.99,
     stock: 50,
-    colorways: [
-      "Green and Gold (Home)",
-      "Black (Away)",
-      "White (Alternative)"
-    ],
+    colorways: ["Green and Gold (Home)", "Black (Away)", "White (Alternative)"],
     image: "images/products/tywaw-football-jersey.jpg",
     description: "The Youth Will Always Win football jersey.",
     published: false
-  }
-    },
+  },
   {
     id: "tywaw-cropped-football-jersey-001",
     name: "T.Y.W.A.W Cropped Football Jersey",
     department: "Both",
     price: 399.99,
     stock: 50,
-    colorways: [
-      "Green and Gold (Home)",
-      "Black (Away)",
-      "White (Alternative)"
-    ],
+    colorways: ["Green and Gold (Home)", "Black (Away)", "White (Alternative)"],
     image: "images/products/tywaw-cropped-football-jersey.jpg",
     description: "The Youth Will Always Win cropped football jersey.",
     published: false
-  }
-    },
+  },
   {
     id: "womens-il-low-rise-jeans-001",
     name: "Women's IL Low-Rise Jeans",
     department: "Women",
     price: 249.99,
     stock: 50,
-    colorways: [
-      "Blue Wash",
-      "Black Wash",
-      "White"
-    ],
-    sizes: [
-      "26", "28", "30", "32", "34", "36", "38"
-    ],
+    colorways: ["Blue Wash", "Black Wash", "White"],
+    sizes: ["26", "28", "30", "32", "34", "36", "38"],
     image: "images/products/womens-il-low-rise-jeans.jpg",
     description: "Intoxicated Lifestyle women's low-rise jeans.",
     published: false
-  }
-    },
+  },
   {
     id: "tywaw-baggy-jeans-001",
     name: "T.Y.W.A.W Baggy Jeans",
     department: "Men",
     price: 299.95,
     stock: 50,
-    colorways: [
-      "Blue Wash",
-      "Black Wash"
-    ],
-    sizes: [
-      "26", "28", "30", "32", "34", "36", "38"
-    ],
+    colorways: ["Blue Wash", "Black Wash"],
+    sizes: ["26", "28", "30", "32", "34", "36", "38"],
     image: "images/products/tywaw-baggy-jeans.jpg",
     description: "The Youth Will Always Win men's baggy jeans.",
     published: false
-  }
-    },
+  },
   {
     id: "generation-23-football-jersey-001",
     name: "Generation 23 Football Jersey",
     department: "Men",
     price: 499.99,
     stock: 50,
-    colorways: [
-      "Black (Home)",
-      "White (Away)",
-      "Blood Red (Alternative)"
-    ],
+    colorways: ["Black (Home)", "White (Away)", "Blood Red (Alternative)"],
     image: "images/products/generation-23-football-jersey.jpg",
     description: "Generation 23 men's football jersey.",
     published: false
-  }
-    },
+  },
   {
     id: "generation-23-cropped-football-jersey-001",
     name: "Generation 23 Cropped Football Jersey",
     department: "Women",
     price: 399.99,
     stock: 50,
-    colorways: [
-      "Black (Home)",
-      "White (Away)",
-      "Blood Red (Alternative)"
-    ],
+    colorways: ["Black (Home)", "White (Away)", "Blood Red (Alternative)"],
     image: "images/products/generation-23-cropped-football-jersey.jpg",
     description: "Generation 23 women's cropped football jersey.",
     published: false
-  }
-    },
+  },
   {
     id: "il-varsity-jacket-sa-edition-001",
     name: "IL Varsity Jacket (South African Edition)",
@@ -133,117 +103,63 @@ const products = [
     price: 899.99,
     stock: 200,
     cityEditions: [
-      {
-        city: "Johannesburg",
-        stock: 50,
-        colorways: ["University Red", "Off-White"],
-        embroidery: "JOHANNESBURG"
-      },
-      {
-        city: "Pretoria",
-        stock: 50,
-        colorways: ["Yellow", "Off-White"],
-        embroidery: "PRETORIA"
-      },
-      {
-        city: "Durban",
-        stock: 50,
-        colorways: ["Forest Green", "Off-White"],
-        embroidery: "DURBAN"
-      },
-      {
-        city: "Cape Town",
-        stock: 50,
-        colorways: ["Ocean Blue", "Off-White"],
-        embroidery: "CAPE TOWN"
-      }
+      { city: "Johannesburg", stock: 50, colorways: ["University Red", "Off-White"], embroidery: "JOHANNESBURG" },
+      { city: "Pretoria", stock: 50, colorways: ["Yellow", "Off-White"], embroidery: "PRETORIA" },
+      { city: "Durban", stock: 50, colorways: ["Forest Green", "Off-White"], embroidery: "DURBAN" },
+      { city: "Cape Town", stock: 50, colorways: ["Ocean Blue", "Off-White"], embroidery: "CAPE TOWN" }
     ],
     image: "images/products/il-varsity-jacket-sa-edition.jpg",
     description: "Limited unisex varsity jacket celebrating four South African cities.",
     published: false
-  }
-    },
+  },
   {
     id: "generation-23-oversized-hoodie-001",
     name: "Generation 23 Oversized Hoodie",
     department: "Both",
     price: 399.99,
     stock: 50,
-    colorways: [
-      "White",
-      "Black"
-    ],
-    sizes: [
-      "S", "M", "L", "XL", "2XL", "3XL"
-    ],
+    colorways: ["White", "Black"],
+    sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
     image: "images/products/generation-23-oversized-hoodie.jpg",
     description: "Generation 23 unisex oversized hoodie.",
     published: false
-  }
-    },
+  },
   {
     id: "il-oversized-hoodie-001",
     name: "\"IL\" Oversized Hoodie",
     department: "Both",
     price: 399.99,
     stock: 50,
-    colorways: [
-      "White",
-      "Black"
-    ],
-    sizes: [
-      "S", "M", "L", "XL", "2XL", "3XL"
-    ],
+    colorways: ["White", "Black"],
+    sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
     image: "images/products/il-oversized-hoodie.jpg",
     description: "Intoxicated Lifestyle unisex oversized hoodie.",
     published: false
-  }
+  },
   {
-  id: "tywaw-oversized-hoodie-001",
-  name: "T.Y.W.A.W Oversized Hoodie",
-  department: "Both",
-  price: 499.99,
-  stock: 50,
-  colorways: [
-    "White",
-    "Blood Red",
-    "Black"
-  ],
-  sizes: [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-  ],
-  image: "images/products/tywaw-oversized-hoodie.jpg",
-  description: "The Youth Will Always Win unisex oversized hoodie.",
-  published: false
-}
-{
-  id: "tywaw-keyboard-typography-hoodie-001",
-  name: "T.Y.W.A.W (Keyboard Typography) Oversized Hoodie",
-  department: "Both",
-  price: 499.99,
-  stock: 50,
-  colorways: [
-    "White",
-    "Blood Red",
-    "Black"
-  ],
-  sizes: [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-  ],
-  image: "images/products/tywaw-keyboard-typography-hoodie.jpg",
-  description: "The Youth Will Always Win keyboard typography unisex oversized hoodie.",
-  published: false
-}
+    id: "tywaw-oversized-hoodie-001",
+    name: "T.Y.W.A.W Oversized Hoodie",
+    department: "Both",
+    price: 499.99,
+    stock: 50,
+    colorways: ["White", "Blood Red", "Black"],
+    sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+    image: "images/products/tywaw-oversized-hoodie.jpg",
+    description: "The Youth Will Always Win unisex oversized hoodie.",
+    published: false
+  },
+  {
+    id: "tywaw-keyboard-typography-hoodie-001",
+    name: "T.Y.W.A.W (Keyboard Typography) Oversized Hoodie",
+    department: "Both",
+    price: 499.99,
+    stock: 50,
+    colorways: ["White", "Blood Red", "Black"],
+    sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+    image: "images/products/tywaw-keyboard-typography-hoodie.jpg",
+    description: "The Youth Will Always Win keyboard typography unisex oversized hoodie.",
+    published: false
+  }
 ];
 
 let bag = [];
@@ -285,14 +201,18 @@ function renderProducts() {
   grid.innerHTML = visible.map((product) => `
     <article class="product-card">
       <div class="product-image">
-        <img src="${product.image}"
-             alt="${product.name}"
-             loading="lazy">
-        <span class="product-status">
-          ${product.stock <= 0 ? "SOLD OUT" :
-            product.stock <= 5 ? "LOW STOCK" : "AVAILABLE"}
-        </span>
-      </div>
+  <div class="product-gallery">
+    ${(product.images || [product.image]).map((src, index) => `
+      <img src="${src}"
+           alt="${product.name} view ${index + 1}"
+           loading="lazy">
+    `).join("")}
+  </div>
+  <span class="product-status">
+    ${product.stock <= 0 ? "SOLD OUT" :
+      product.stock <= 5 ? "LOW STOCK" : "AVAILABLE"}
+  </span>
+</div>
       <div class="product-info">
         <h3>${product.name}</h3>
         <p>${money(product.price)}</p>
