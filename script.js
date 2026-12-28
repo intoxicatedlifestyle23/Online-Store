@@ -26,7 +26,7 @@ const products = [
       "images/products/knit-cardigan-blood-red.jpg"
     ],
     description: "2027 Intoxicated Lifestyle knit cardigan.",
-    published: false
+    published: true
   },
   {
     id: "tywaw-football-jersey-001",
