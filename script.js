@@ -24,6 +24,22 @@ const products = [
     description: "2027 Intoxicated Lifestyle knit cardigan.",
     published: false
   }
+    },
+  {
+    id: "tywaw-football-jersey-001",
+    name: "T.Y.W.A.W Football Jersey",
+    department: "Both",
+    price: 599.99,
+    stock: 50,
+    colorways: [
+      "Green and Gold (Home)",
+      "Black (Away)",
+      "White (Alternative)"
+    ],
+    image: "images/products/tywaw-football-jersey.jpg",
+    description: "The Youth Will Always Win football jersey.",
+    published: false
+  }
 ];
 
 let bag = [];
