@@ -162,6 +162,24 @@ const products = [
     description: "Limited unisex varsity jacket celebrating four South African cities.",
     published: false
   }
+    },
+  {
+    id: "generation-23-oversized-hoodie-001",
+    name: "Generation 23 Oversized Hoodie",
+    department: "Both",
+    price: 399.99,
+    stock: 50,
+    colorways: [
+      "White",
+      "Black"
+    ],
+    sizes: [
+      "S", "M", "L", "XL", "2XL", "3XL"
+    ],
+    image: "images/products/generation-23-oversized-hoodie.jpg",
+    description: "Generation 23 unisex oversized hoodie.",
+    published: false
+  }
 ];
 
 let bag = [];
