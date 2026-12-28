@@ -109,6 +109,22 @@ const products = [
     description: "Generation 23 men's football jersey.",
     published: false
   }
+    },
+  {
+    id: "generation-23-cropped-football-jersey-001",
+    name: "Generation 23 Cropped Football Jersey",
+    department: "Women",
+    price: 399.99,
+    stock: 50,
+    colorways: [
+      "Black (Home)",
+      "White (Away)",
+      "Blood Red (Alternative)"
+    ],
+    image: "images/products/generation-23-cropped-football-jersey.jpg",
+    description: "Generation 23 women's cropped football jersey.",
+    published: false
+  }
 ];
 
 let bag = [];
