@@ -58,9 +58,22 @@ const products = [
     stock: 50,
     colorways: ["Blue Wash", "Black Wash", "White"],
     sizes: ["26", "28", "30", "32", "34", "36", "38"],
-    image: "images/products/womens-il-low-rise-jeans.jpg",
+    images: [
+  "images/products/womens-il-low-rise-blue-wash-1.jpg",
+  "images/products/womens-il-low-rise-blue-wash-2.jpg",
+  "images/products/womens-il-low-rise-blue-wash-3.jpg",
+  "images/products/womens-il-low-rise-blue-wash-4.jpg",
+  "images/products/womens-il-low-rise-blue-wash-5.jpg",
+  "images/products/womens-il-low-rise-blue-wash-6.jpg",
+  "images/products/womens-il-low-rise-black-wash-1.jpg",
+  "images/products/womens-il-low-rise-black-wash-2.jpg",
+  "images/products/womens-il-low-rise-black-wash-3.jpg",
+  "images/products/womens-il-low-rise-black-wash-4.jpg",
+  "images/products/womens-il-low-rise-black-wash-5.jpg",
+  "images/products/womens-il-low-rise-black-wash-6.jpg"
+],
     description: "Intoxicated Lifestyle women's low-rise jeans.",
-    published: false
+    published: true
   },
   {
     id: "tywaw-baggy-jeans-001",
