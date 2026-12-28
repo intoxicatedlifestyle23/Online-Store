@@ -1,8 +1,8 @@
+
 const WHATSAPP = "27677898051";
 const MAX_STOCK_PER_DESIGN = 50;
 
-// Add confirmed 2027 products here.
-// Products remain unpublished until their details are confirmed.
+// 2027 PRODUCT CATALOGUE
 const products = [
   {
     id: "oversized-graphic-tee-001",
@@ -105,11 +105,37 @@ function renderBag() {
 function addToBag(id) {
   const product = products.find((item) => item.id === id);
 
-  
+  if (!product || product.published !== true || product.stock <= 0) return;
+
+  const existing = bag.find((item) => item.id === id);
+
+  if (existing) {
+    if (
+      existing.quantity >= product.stock ||
+      existing.quantity >= MAX_STOCK_PER_DESIGN
+    ) {
+      showNotice("MAXIMUM AVAILABLE QUANTITY REACHED.");
+      return;
+    }
+
+    existing.quantity++;
+  } else {
+    bag.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      quantity: 1
+    });
+  }
+
+  saveBag();
+  showNotice("ADDED TO YOUR BAG.");
+}
 
 function showNotice(message) {
   const notice = $("#site-notice");
   if (!notice) return;
+
   notice.textContent = message;
   notice.classList.add("show");
   window.setTimeout(() => notice.classList.remove("show"), 2500);
@@ -154,6 +180,7 @@ function sendWhatsAppOrder() {
   );
 }
 
+// PRODUCT FILTERS
 $("#shop-filters")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-filter]");
   if (!button) return;
@@ -161,11 +188,14 @@ $("#shop-filters")?.addEventListener("click", (event) => {
   activeDepartment = button.dataset.filter;
 
   document.querySelectorAll("#shop-filters [data-filter]")
-    .forEach((item) => item.classList.toggle("active", item === button));
+    .forEach((item) =>
+      item.classList.toggle("active", item === button)
+    );
 
   renderProducts();
 });
 
+// COLLECTION CARDS
 document.querySelectorAll("[data-department]").forEach((card) => {
   card.addEventListener("click", () => {
     activeDepartment = card.dataset.department;
@@ -182,11 +212,13 @@ document.querySelectorAll("[data-department]").forEach((card) => {
   });
 });
 
+// ADD PRODUCTS TO BAG
 $("#product-grid")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-product]");
   if (button) addToBag(button.dataset.product);
 });
 
+// BAG CONTROLS
 $("#bag-open")?.addEventListener("click", openBag);
 $("#bag-close")?.addEventListener("click", closeBag);
 
@@ -202,8 +234,10 @@ $("#bag-items")?.addEventListener("click", (event) => {
   saveBag();
 });
 
+// WHATSAPP ENQUIRY
 $("#whatsapp-order")?.addEventListener("click", sendWhatsAppOrder);
 
+// MOBILE MENU
 $("#menu-toggle")?.addEventListener("click", () => {
   $("#main-nav")?.classList.toggle("open");
 });
@@ -214,6 +248,7 @@ document.querySelectorAll("#main-nav a").forEach((link) => {
   });
 });
 
+// LOAD SAVED BAG
 try {
   bag = JSON.parse(localStorage.getItem("il-2027-bag") || "[]");
   if (!Array.isArray(bag)) bag = [];
@@ -221,5 +256,6 @@ try {
   bag = [];
 }
 
+// INITIAL DISPLAY
 renderProducts();
 renderBag();
